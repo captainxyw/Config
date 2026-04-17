@@ -1,0 +1,485 @@
+" ===============================================================================================
+" = Extensions =========================================
+" ===============================================================================================
+
+set surround
+
+set NERDTree
+
+set commentary
+
+set argtextobj
+
+let g:argtextobj_pairs="(:),{:},<:>"
+
+set multiple-cursors
+
+set matchit
+
+set highlightedyank
+
+" ================================================================================================
+" = Basic settings =====================================
+" ================================================================================================
+
+" 屏幕滚动时再光标上下方保留5行预览代码
+set so=5
+" 显示光标所在位置的行号和列号
+set number relativenumber
+
+set clipboard+=unnamed
+
+set ignorecase
+
+set smartcase
+
+set linebreak
+
+set showmode
+
+set showcmd
+
+set ideajoin
+
+set visualbell
+
+set idearefactormode=keep
+
+let g:highlightedyank_highlight_duration='10000'
+let g:highlightedyank_highlight_color='rgba(123,162,63,100)'
+" let g:highlightedyank_highlight_color='rgba(220, 159, 180, 100)'
+
+set incsearch
+set hlsearch
+exec "nohlsearch"
+
+" 允许未保存切换缓冲区
+set hidden
+
+set keep-english-in-normal-and-restore-in-insert
+
+let mapleader = "\<Space>"
+" make sure the mapleader command appears before the set easymotion
+set easymotion
+
+" Make Y behave the same way as D and C.
+nnoremap Y y$
+
+" ⭐️⭐️⭐️⭐️⭐️
+" Vim yanks the deleted text into the default register. To avoid this you should delete text into the black-hole register
+" delete or change without yanking
+nnoremap <Leader><Leader>d \"_d
+vnoremap <Leader><Leader>d \"_d
+nnoremap <Leader><Leader>c \"_c
+vnoremap <Leader><Leader>c \"_c
+
+nnoremap <Leader><Leader>D \"_D
+vnoremap <Leader><Leader>D \"_D
+nnoremap <Leader><Leader>C \"_C
+vnoremap <Leader><Leader>C \"_C
+
+" replace currently selected text with default register without yanking it
+vnoremap <Leader><Leader>p \"_dP
+
+
+" jk退出insert模式
+inoremap jk <ESC>
+inoremap kj <ESC>
+
+map gh ^
+map gl $
+" Indentation
+vnoremap < <gv
+vnoremap > >gv
+
+" 全选
+nmap <Leader>a ggVG<CR>
+
+" Multiple cursors 
+map <C-n>  <A-N>
+map <C-p>  <A-P>
+map <C-x>  <A-X>
+map <C-a> <action>(SelectAllOccurrences)
+
+nmap [e <action>(GotoPreviousError)
+nmap ]e <action>(GotoNextError)
+nmap [[ <action>(MethodUp)
+nmap ]] <action>(MethodDown)
+
+" gf 跳转到光标下的文件
+" <C-]>
+nmap <Leader>gd <action>(GotoDeclaration)
+nmap <Leader>gp <action>(QuickImplementations)
+nmap <Leader>gi <action>(GotoImplementation)
+nmap <Leader>gs <action>(GotoSuperMethod)
+nmap <Leader>su <action>(ShowUsages)
+nmap <Leader>fu <action>(FindUsages)
+nmap <Leader>gt <action>(GotoTest)
+nmap <C-o> <action>(Back)
+nmap <C-i> <action>(Forward)
+nmap <Leader>]w <action>(NextWindow)
+nmap <Leader>[w <action>(PreviousWindow)
+
+nmap <S-K> <action>(QuickJavaDoc)
+
+" Open In File Explorer
+noremap <Leader>oie :action RevealIn<CR>
+" 驼峰-Pascal case转换
+noremap <Leader>uu :action StringManipulation.ToPascalCaseOrCamelCase<CR>
+
+" 改变视图
+nnoremap <Leader>cv :action ChangeView<CR>
+nnoremap <Leader>zi :action ZoomInIdeAction<CR>
+nnoremap <Leader>zo :action ZoomOutIdeAction<CR>
+
+" 把代码环绕
+noremap <Leader>sw :action SurroundWith<CR>
+
+" 新建
+noremap <Leader>nc :action NewClass<CR>
+noremap <Leader>nf :action NewElement<CR>
+noremap <Leader>nfs :action NewElementSamePlace<CR>
+noremap <Leader>ns :action NewScratchFile<CR>
+noremap <Leader>nm :action NewModule<CR>
+
+" Method
+nnoremap <Leader>o :action OverrideMethods<CR>
+nnoremap <Leader>i :action ImplementMethods<CR>
+nnoremap <Leader>ge :action Generate<CR>
+
+" code completion
+noremap <Leader>cc :action CodeCompletion<CR>
+" Hippie completion
+imap <C-j> <action>(HippieCompletion)
+imap <C-k> <action>(HippieBackwardCompletion)
+
+" Debug
+nmap <C-m> :action ToggleLineBreakpoint<CR>
+nmap <C-S-m> :action ToggleTemporaryLineBreakpoint<CR>
+nmap <C-S-A-m> :action EditBreakpoint<CR>
+nmap <C-h> :action StepInto<CR> 
+nmap <C-j> :action StepOver<CR>
+nmap <C-k> :action StepOut<CR>
+nmap <C-l> :action Resume<CR>
+nmap <C-p> :action Pause<CR>
+
+" Screen management
+nnoremap <Leader>wh <C-W>h
+nnoremap <Leader>wl <C-W>l
+nnoremap <Leader>wj <C-W>j
+nnoremap <Leader>wk <C-W>k
+nnoremap <Leader>wv <C-W>v
+nnoremap <Leader>ws <C-W>s
+nnoremap <Leader>wu :action UnsplitAll<CR>
+nnoremap <Leader>wto :action MoveEditorToOppositeTabGroup<CR>
+nnoremap <Leader>oio :action OpenEditorInOppositeTabGroup<CR>
+
+
+nnoremap <Leader>wo :action HideAllWindows<CR>
+" 跳转到之前的窗口(Debug, Terminal, Git, TODO, copilot, etc...)
+nnoremap <Leader>wp :action JumpToLastWindow<CR>
+
+" Resize
+nmap <C-S-h> <Action>(StretchSplitToLeft)
+nmap <C-S-j> <Action>(StretchSplitToBottom)
+nmap <C-S-k> <Action>(StretchSplitToTop)
+nmap <C-S-l> <Action>(StretchSplitToRight)
+nmap <C-S-o> <Action>(MaximizeEditorInSplit)
+
+" Windows and tabs
+nnoremap <Leader>h :action PreviousTab<CR>
+nnoremap <Leader>l :action NextTab<CR>
+nnoremap <Leader>L :action GoToLastTab<CR>
+nnoremap <Leader>H :action GoToTab1<CR>
+nnoremap <Leader>ew :action EditSourceInNewWindow<CR>
+nnoremap <Leader>ro :action ReopenClosedTab<CR>
+nnoremap <Leader>q :action CloseContent<CR>
+nnoremap <Leader>qa :action CloseAllEditors<CR>
+nnoremap <Leader>qo :action CloseAllEditorsButActive<CR>
+nnoremap <Leader>qh :action CloseAllToTheLeft<CR>
+nnoremap <Leader>ql :action CloseAllToTheRight<CR>
+
+" All kinds of Window ⭐️
+" Terminal
+nnoremap <C-t> :action Terminal.OpenInTerminal<CR>
+" TODO
+nnoremap <C-d> :action ActivateTODOToolWindow<CR>
+" Copilot
+nnoremap <C-c> :action copilot.chat.show<CR>
+" Copilot Inline
+nnoremap <C-S-c> :action copilot.chat.inline<CR>
+
+" Git ⭐️
+nnoremap <Leader>G :action ActivateVersionControlToolWindow<CR>
+" - Menu
+nnoremap <Leader>Gm :action Git.Menu<CR>
+" - Local Changes
+nnoremap <Leader>Glc :action Vcs.Show.Local.Changes<CR>
+" - Compare with last version
+nnoremap <Leader>Gcl :action Compare.LastVersion<CR>
+" - Compare with revision
+vnoremap <Leader>Gcs :action Compare.Selected<CR>
+" - Add
+nnoremap <Leader>Ga :action Git.Add<CR>
+" - Fetch
+nnoremap <Leader>Gf :action Git.Fetch<CR>
+" - Push
+nnoremap <Leader>Gps :action Git.PushUpToCommit<CR>
+" - Pull
+nnoremap <Leader>Gpl :action Git.Pull<CR>
+" - Commit
+nnoremap <Leader>Gci :action CheckinProject<CR>
+" - Rollback
+nnoremap <Leader>Gr :action Vcs.RollbackChangedLines<CR>
+" - 查看改变(在当前文件中) 
+map g] <Action>(VcsShowNextChangeMarker)
+map g[ <Action>(VcsShowPrevChangeMarker)
+" `. jump to the last change
+nmap g, <action>(JumpToLastChange)
+nmap g; <action>(JumpToNextChange)
+" NERDTree (Explorer)
+nnoremap <Leader>e :NERDTreeFocus<CR>
+nnoremap <Leader>gf :NERDTreeFind<CR>
+
+" Easymotion
+nmap <Leader><Leader>ja <Plug>(easymotion-jumptoanywhere)
+nmap <Leader><Leader>h <Plug>(easymotion-linebackward)
+nmap <Leader><Leader>l <Plug>(easymotion-lineforward)
+nmap <Leader><Leader>f <Plug>(easymotion-f)
+nmap <Leader><Leader>F <Plug>(easymotion-F)
+nmap <Leader><Leader>t <Plug>(easymotion-t)
+nmap <Leader><Leader>T <Plug>(easymotion-T)
+nmap <Leader><Leader>w <Plug>(easymotion-w)
+nmap <Leader><Leader>W <Plug>(easymotion-W)
+nmap <Leader><Leader>b <Plug>(easymotion-b)
+nmap <Leader><Leader>B <Plug>(easymotion-B)
+nmap <Leader><Leader>e <Plug>(easymotion-e)
+nmap <Leader><Leader>E <Plug>(easymotion-E)
+nmap <Leader><Leader>ge <Plug>(easymotion-ge)
+nmap <Leader><Leader>gE <Plug>(easymotion-gE)
+nmap <Leader><Leader>j <Plug>(easymotion-j)
+nmap <Leader><Leader>k <Plug>(easymotion-k)
+nmap <Leader><Leader>n <Plug>(easymotion-n)
+nmap <Leader><Leader>N <Plug>(easymotion-N)
+nmap <Leader><Leader>s <Plug>(easymotion-s)
+
+" Vim配置
+noremap <Leader>vm :action VimActions<CR>
+nmap <Leader>vr <action>(IdeaVim.ReloadVimRc.reload)
+nmap <Leader>cs <action>(QuickChangeScheme)
+
+" | 前面不加空格
+noremap == :action ReformatCode<CR>
+
+"复制当前文件的绝对路径(相对系统路径)
+noremap <Leader>cap   :action CopyAbsolutePath<CR>
+noremap <Leader>cr   :action CopyReference<CR>
+
+" ================================================================================================
+" 👻👻👻 Which-Key 👻👻👻
+" ================================================================================================
+set which-key
+set timeoutlen=500
+
+" f: Find ⭐️
+let g:WhichKeyDesc_FindOrFormat_FindText = "<Leader>ft FindText"
+nmap <Leader>ft <action>(FindInPath)
+
+let g:WhichKeyDesc_FindOrFormat_FindFile = "<Leader>ff FindFile"
+nmap <Leader>ff <action>(GotoFile)
+
+let g:WhichKeyDesc_FindOrFormat_FindClass = "<Leader>fc FindClass"
+nmap <Leader>fc <action>(GotoClass)
+
+let g:WhichKeyDesc_FindOrFormat_Actions = "<Leader>fa Actions"
+nmap <Leader>fa <action>(GotoAction)
+vmap <Leader>fa <action>(GotoAction)
+
+
+" s: Show ⭐️
+let g:WhichKeyDesc_Show = "<Leader>s Show"
+let g:WhichKeyDesc_Show_LocalHistory = "<Leader>slh ShowLocalHistory"
+nmap <Leader>slh <action>(LocalHistory.ShowLocalHistory)
+let g:WhichKeyDesc_Show_FileStructure = "<Leader>ss ShowFileStructure"
+nmap <Leader>ss <action>(FileStructurePopup)
+let g:WhichKeyDesc_Show_Bookmarks = "<Leader>sm ShowBookmarks"
+nmap <Leader>sm <action>(ShowBookmarks)
+let g:WhichKeyDesc_Show_ParameterInfo = "<Leader>sp ShowParameterInfo"
+nmap <Leader>sp <action>(ParameterInfo)
+let g:WhichKeyDesc_ShowIntentionActions = "<Leader>si ShowIntentionActions"
+nmap <Leader>si <action>(ShowIntentionActions)
+let g:WhichKeyDesc_ShowBreakpoints = "<Leader>sb ShowBreakpoints"
+nmap <Leader>sb <action>(ViewBreakpoints)
+let g:WhichKeyDesc_ShowNavBar = "<Leader>sn ShowNavBar"
+nmap <Leader>sn <action>(ShowNavBar)
+let g:WhichKeyDesc_ShowErrorDescription = "<Leader>se ShowErrorDescription"
+nmap <Leader>se <action>(ShowErrorDescription)
+let g:WhichKeyDesc_ShowAnnotate = "<Leader>sa ShowAnnotate"
+nmap <Leader>sa <action>(Annotate)
+let g:WhichKeyDesc_Switcher = "<Leader>swh Switcher"
+nmap <Leader>swh <action>(Switcher)
+
+" UML Diagram Popup
+let g:WhichKeyDesc_ShowUmlDiagramPopup = "<Leader>sud ShowUmlDiagramPopup"
+nmap <Leader>sud <action>(ShowUmlDiagramPopup)
+let g:WhichKeyDesc_ShowTypeHierarchy = "<Leader>sth ShowTypeHierarchy"
+nmap <Leader>sth <action>(TypeHierarchy)
+"弹出方法结构信息
+let g:WhichKeyDesc_ShowMethodHierarchy = "<Leader>smh ShowMethodHierarchy"
+nmap <Leader>smh <action>(MethodHierarchy)
+"弹出方法调用层级信息
+let g:WhichKeyDesc_ShowCallHierarchy = "<Leader>sch ShowCallHierarchy"
+nmap <Leader>sch <action>(CallHierarchy)
+
+" r: Run/Re ⭐️
+let g:WhichKeyDesc_RunOrRe = "<Leader>r RunOrRe"
+let g:WhichKeyDesc_RunOrRe_Config = "<Leader>rc RunConfiguration"
+nmap <Leader>rc <action>(RunConfiguration)
+" 运行上次运行的类
+let g:WhichKeyDesc_RunOrRe_Run = "<Leader>ra Run"
+nmap <Leader>ra <action>(Run)
+" 运行当前(now)类
+let g:WhichKeyDesc_RunOrRe_RunClass = "<Leader>rk RunClass"
+nmap <Leader>rk <action>(RunClass)
+let g:WhichKeyDesc_RunOrRe_ReRunTests = "<Leader>rt ReRunTests"
+nmap <Leader>rt <action>(RerunTests)
+
+" d: Debug ⭐️
+" Window
+nnoremap <Leader>D :action ActivateDebugToolWindow<CR>
+let g:WhichKeyDesc_Debug = "<Leader>D Debug"
+" debug上次运行的类
+let g:WhichKeyDesc_Debug_Debug = "<Leader>da Debug"
+nmap <Leader>da <action>(Debug)
+" debug当前(now)类
+let g:WhichKeyDesc_Debug_DebugClass = "<Leader>dc DebugClass"
+nmap <Leader>dc <action>(DebugClass)
+" 停止
+let g:WhichKeyDesc_Stop = "<Leader>st Stop"
+nmap <Leader>st <action>(Stop)
+" 暂停 
+let g:WhichKeyDesc_Pause = "<Leader>p Pause"
+nmap <Leader>p <action>(Pause)
+" 计算表达式
+let g:WhichKeyDesc_Debug_QuickEvaluateExpression = "<Leader>qe QuickEvaluateExpression"
+nmap <Leader>qe <action>(QuickEvaluateExpression)
+let g:WhichKeyDesc_Debug_EvaluateExpression = "<Leader>ee EvaluateExpression"
+nmap <Leader>ee <action>(EvaluateExpression)
+" 强制运行到光标处(忽略所有断点)
+let g:WhichKeyDesc_Debug_ForceRunToCursor = "<Leader>fr ForceRunToCursor"
+nmap <Leader>fr <action>(ForceRunToCursor)
+" 跳转到光标处, skip a part of code without actually executing it(in one function)
+let g:WhichKeyDesc_Debug_SkipToCursor = "<Leader>js SkipToCursor"
+nmap <Leader>js <action>(JumpToStatement)
+" 降帧
+let g:WhichKeyDesc_Debug_PopFrame = "<Leader>pf PopFrame"
+nmap <Leader>pf <action>(Debugger.PopFrame)
+" 流追踪技术
+let g:WhichKeyDesc_Debug_StreamTracerAction = "<Leader>sta StreamTracerAction"
+nmap <Leader>sta <action>(StreamTracerAction)
+" 显示当前断点
+let g:WhichKeyDesc_Debug_ShowExecutionPoint = "<Leader>sep ShowExecutionPoint"
+nmap <Leader>sep <action>(ShowExecutionPoint)
+" Mute 断点
+let g:WhichKeyDesc_Debug_MuteBreakpoints = "<Leader>mb MuteBreakpoints"
+nmap <Leader>mb <action>(XDebugger.MuteBreakpoints)
+" Enable 断点
+let g:WhichKeyDesc_Debug_EnableBreakpoint = "<Leader>eb EnableBreakpoint"
+nmap <Leader>eb <action>(ToggleBreakpointEnabled)
+" Remove all breakpoints
+let g:WhichKeyDesc_RemoveAllBreakpoints = "<Leader>rbs RemoveAllBreakpoints"
+nmap <Leader>rbs <action>(Debugger.RemoveAllBreakpoints)
+let g:WhichKeyDesc_RemoveAllBreakpointsInFile = "<Leader>rb RemoveAllBreakpointsInCurrentFile"
+nmap <Leader>rb <action>(Debugger.RemoveAllBreakpointsInFile)
+" Clear Debug Console
+let g:WhichKeyDesc_Debug_ClearDebugConsole = "<Leader>cl ClearDebugConsole"
+nmap <Leader>cl <action>(ConsoleView.ClearAll)
+
+" Modify & Recent ⭐️
+" 最近的文件
+let g:WhichKeyDesc_RecentFiles = "<Leader>rf RecentFiles"
+nmap <Leader>rf <action>(RecentFiles)
+
+let g:WhichKeyDesc_RunOrRe_RenameEle = "<Leader>me RenameEle"
+map <Leader>me <action>(RenameElement)
+let g:WhichKeyDesc_RunOrRe_RenameFile = "<Leader>mf RenameFile"
+nmap <Leader>mf <action>(RenameFile)
+let g:WhichKeyDesc_RunOrRe_ChangeSignature = "<Leader>mc ChangeSignature"
+nmap <Leader>ms <action>(ChangeSignature)
+" Refactor
+let g:WhichKeyDesc_RefactoringMenu = "<Leader>rm RefactoringMenu"
+nmap <Leader>rm <action>(RefactoringMenu)
+let g:WhichKeyDesc_Refactorings_QuickListPopup = "<Leader>rl Refactorings.QuickListPopupAction"
+nmap <Leader>rl <action>(Refactorings.QuickListPopupAction)
+
+" x: No/Extract ⭐️
+let g:WhichKeyDesc_NoOrExtract = "<Leader>x NoOrExtract"
+let g:WhichKeyDesc_No_Highlight = "<Leader>xh NoHighlight"
+nmap <Leader>xh :nohlsearch<CR>
+" Extract method/function
+vmap <Leader>xm <action>(ExtractMethod)
+" Extract interface
+vmap <Leader>xi <action>(ExtractInterface)
+" Extract field
+vmap <Leader>xf <action>(IntroduceField)
+" Extract parameter
+vmap <Leader>xp <action>(IntroduceParameter)
+" Extract constant
+vmap <Leader>xc <action>(IntroduceConstant)
+" Extract variable
+vmap <Leader>xv <action>(IntroduceVariable)
+" Reverse extraction  
+nmap <Leader>il <action>(Inline)
+
+
+" Bookmark ⭐️
+nmap <S-b> <action>(ToggleBookmark)
+nnoremap [b :action GotoPreviousBookmark<CR>
+nnoremap ]b :action GotoNextBookmark<CR>
+
+nmap ba <action>(ToggleBookmarkA)
+nmap bs <action>(ToggleBookmarkS)
+nmap bd <action>(ToggleBookmarkD)
+nmap bf <action>(ToggleBookmarkF)
+nmap bg <action>(ToggleBookmarkG)
+nmap bz <action>(ToggleBookmarkZ)
+nmap bx <action>(ToggleBookmarkX)
+nmap bc <action>(ToggleBookmarkC)
+nmap bv <action>(ToggleBookmarkV)
+nmap bb <action>(ToggleBookmarkB)
+nmap bn <action>(ToggleBookmarkN)
+nmap bm <action>(ToggleBookmarkM)
+nmap `a <action>(GotoBookmarkA)
+nmap `s <action>(GotoBookmarkS)
+nmap `d <action>(GotoBookmarkD)
+nmap `f <action>(GotoBookmarkF)
+nmap `g <action>(GotoBookmarkG)
+nmap `z <action>(GotoBookmarkZ)
+nmap `x <action>(GotoBookmarkX)
+nmap `c <action>(GotoBookmarkC)
+nmap `v <action>(GotoBookmarkV)
+nmap `b <action>(GotoBookmarkB)
+nmap `n <action>(GotoBookmarkN)
+nmap `m <action>(GotoBookmarkM)
+
+
+" ================================================================================================
+" = Keymap Settings =====================================
+" ================================================================================================
+" 折叠/展开菜单项idea, rider
+" select parent node: ctrl + h
+" select child node: ctrl + l
+" 折叠/展开菜单项pycharm
+" Collapse Tree Node: ctrl + h
+" Expand Tree Node: ctrl + l
+
+" up: ctrl + k
+" down: ctrl + j
+
+" show diff: ctrl + shift + d
+" vcs - show history for selection: ctrl + shift + d
+" vcs - rollback popup: ctrl + alt + z
+
+" jump to last tool window: F12
+
+" Breadcrumbs Color: Settings -> Editor -> General -> Breadcrumbs [Manage colors]
